@@ -86,6 +86,10 @@ npm run build
 
 This project ships continuously from `master` rather than on tagged releases, so entries are grouped by date. / 本專案沒有版本標籤，直接從 `master` 持續部署，因此以日期分組。
 
+### 2026-10-11
+
+- **A few bytes of padding after the last box no longer bring the byte scan back (最後一個 box 後的少量填充不再讓整檔掃描回來)**: mirrors guillaumemeyer/watermarks-remover#382 through unmark-web v0.9.1. The 2026-09-30 change scanned a container's raw bytes only when its box walk stopped early, but tested that as "stopped before the end of the file". The walk needs 8 bytes to read a box header, so a complete MP4, AVIF or HEIC with 1 to 7 bytes of trailing padding passed the test and chance `c2pa` bytes in its media were reported as a manifest. At least 8 bytes must now be left over, the same threshold the strip side uses. Both drivers in `imageMeta.ts` and `avMeta.ts` follow it; a real truncation is still caught.
+
 ### 2026-09-30
 
 - **Marker bytes inside a complete video or image are no longer a C2PA finding (完整檔案媒體資料裡碰巧出現的標記不再算 C2PA)**: mirrors guillaumemeyer/watermarks-remover#371 through unmark-web v0.9.0. Coded media contains short ASCII strings such as `jumb` or `c2pa` by chance, and inspection fell back to scanning the whole file for them even when every box had parsed. The scan now runs only when the box walk stopped early, a truncated download, which is what it exists for. AVIF and HEIC through `imageMeta.ts`, MP4 and MOV through `avMeta.ts`, in both drivers; the slice driver no longer reads the media payload of a complete MP4 at all.

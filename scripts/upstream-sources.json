@@ -16,7 +16,7 @@
       "id": "unmark-web/js/image_meta.js",
       "url": "https://raw.githubusercontent.com/ivanusto/unmark-web/main/js/image_meta.js",
       "history": "https://github.com/ivanusto/unmark-web/commits/main/js/image_meta.js",
-      "sha256": "304a86923bddae35ad45e8a80aba143e199b42b702918444790c477124b18d0c",
+      "sha256": "8c8297aed44db1db33a34197f2e94ce9023cd2d8e134ab8d24301f0ff0dcb5fa",
       "mirrors": [
         "src/utils/imageMeta.ts",
         "tests/golden/imageMeta.json"
@@ -27,7 +27,7 @@
       "id": "unmark-web/js/av_meta.js",
       "url": "https://raw.githubusercontent.com/ivanusto/unmark-web/main/js/av_meta.js",
       "history": "https://github.com/ivanusto/unmark-web/commits/main/js/av_meta.js",
-      "sha256": "58f3f93a5a8e9a71465b649e2947b9f786830c746a27549f59d82dfef03ad5cf",
+      "sha256": "2a8e80e702e8a3288b8590c0e746dd9991a8d92cab81d07987a49b8b2c41828f",
       "mirrors": [
         "src/utils/avMeta.ts",
         "tests/golden/avMeta.json"
@@ -48,7 +48,7 @@
       "id": "watermarks-remover/service/scripts/image_meta.py",
       "url": "https://raw.githubusercontent.com/guillaumemeyer/watermarks-remover/main/service/scripts/image_meta.py",
       "history": "https://github.com/guillaumemeyer/watermarks-remover/commits/main/service/scripts/image_meta.py",
-      "sha256": "679f73ce5562bc1f46d0473fdf35c552a1d25f43393bf3067e84716ae679b6a1",
+      "sha256": "8616bd818e7b95347f65df4d3883b61a0505ab6a62592e678441cfa471da6ff8",
       "mirrors": [
         "src/utils/imageMeta.ts"
       ],

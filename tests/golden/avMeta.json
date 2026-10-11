@@ -518,11 +518,9 @@
   "mp4_mdat_chance_markers_short_trailer": {
     "format": "mp4",
     "inspect": {
-      "hasC2pa": true,
-      "hasAiMetadata": true,
-      "findings": [
-        "byte-scan C2PA markers: c2pa, C2PA, jumb, JUMB"
-      ],
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": [],
       "notes": []
     },
     "clean": {
@@ -541,6 +539,256 @@
           "no MP4 metadata boxes removed (already clean or none matched)"
         ],
         "inspectionIncomplete": false
+      }
+    }
+  },
+  "mp4_mdat_chance_markers_tail_1": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": [],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "b4b52c870d88ac0d",
+        "length": 466,
+        "actions": [
+          "drop moov/udta box (generator/user-data tags)"
+        ],
+        "inspectionIncomplete": false
+      },
+      "false": {
+        "sha": "d26ce22e8b31c086",
+        "length": 466,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      }
+    }
+  },
+  "mp4_mdat_chance_markers_tail_4": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": [],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "a8c42f419f2c64e7",
+        "length": 469,
+        "actions": [
+          "drop moov/udta box (generator/user-data tags)"
+        ],
+        "inspectionIncomplete": false
+      },
+      "false": {
+        "sha": "520223dc045962bd",
+        "length": 469,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      }
+    }
+  },
+  "mp4_mdat_chance_markers_tail_7": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": [],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "b944ee6507e1e9e4",
+        "length": 472,
+        "actions": [
+          "drop moov/udta box (generator/user-data tags)"
+        ],
+        "inspectionIncomplete": false
+      },
+      "false": {
+        "sha": "8d8d65603540cddc",
+        "length": 472,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      }
+    }
+  },
+  "mp4_mdat_chance_markers_tail_8": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": true,
+      "hasAiMetadata": true,
+      "findings": [
+        "byte-scan C2PA markers: c2pa, C2PA, jumb, JUMB"
+      ],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "3bada2f67daae2ba",
+        "length": 473,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)",
+          "drop moov/udta box (generator/user-data tags)"
+        ],
+        "inspectionIncomplete": true
+      },
+      "false": {
+        "sha": "8bc47bd281e34d99",
+        "length": 473,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)"
+        ],
+        "inspectionIncomplete": true
+      }
+    }
+  },
+  "mp4_mdat_prov_chance": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": [],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "3f02f693d73c4632",
+        "length": 208,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      },
+      "false": {
+        "sha": "3f02f693d73c4632",
+        "length": 208,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      }
+    }
+  },
+  "mp4_mdat_prov_chance_tail_4": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": [],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "11bf08c35d7c819e",
+        "length": 212,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      },
+      "false": {
+        "sha": "11bf08c35d7c819e",
+        "length": 212,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      }
+    }
+  },
+  "mp4_mdat_prov_chance_tail_7": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": [],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "0dee587035a6932e",
+        "length": 215,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      },
+      "false": {
+        "sha": "0dee587035a6932e",
+        "length": 215,
+        "actions": [
+          "no MP4 metadata boxes removed (already clean or none matched)"
+        ],
+        "inspectionIncomplete": false
+      }
+    }
+  },
+  "mp4_mdat_prov_chance_tail_8": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": true,
+      "hasAiMetadata": true,
+      "findings": [
+        "byte-scan C2PA BMFF content-provenance user type"
+      ],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "45c8d009823564c2",
+        "length": 216,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)"
+        ],
+        "inspectionIncomplete": true
+      },
+      "false": {
+        "sha": "45c8d009823564c2",
+        "length": 216,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)"
+        ],
+        "inspectionIncomplete": true
+      }
+    }
+  },
+  "mp4_c2pa_prov_truncated": {
+    "format": "mp4",
+    "inspect": {
+      "hasC2pa": true,
+      "hasAiMetadata": true,
+      "findings": [
+        "byte-scan C2PA BMFF content-provenance user type"
+      ],
+      "notes": []
+    },
+    "clean": {
+      "true": {
+        "sha": "7a3e74a2a3f1ac37",
+        "length": 284,
+        "actions": [
+          "kept 112 bytes of truncated tail (file truncated)"
+        ],
+        "inspectionIncomplete": true
+      },
+      "false": {
+        "sha": "7a3e74a2a3f1ac37",
+        "length": 284,
+        "actions": [
+          "kept 112 bytes of truncated tail (file truncated)"
+        ],
+        "inspectionIncomplete": true
       }
     }
   },

@@ -1431,11 +1431,9 @@
   "avif_mdat_markers_short_trailer": {
     "format": "avif",
     "inspect": {
-      "hasC2pa": true,
-      "hasAiMetadata": true,
-      "findings": [
-        "byte-scan C2PA markers: c2pa, C2PA, jumb, JUMB"
-      ]
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": []
     },
     "clean": {
       "true": {
@@ -1450,6 +1448,204 @@
         "length": 211,
         "actions": [
           "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      }
+    }
+  },
+  "avif_mdat_markers_tail_1": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": []
+    },
+    "clean": {
+      "true": {
+        "sha": "d9cb33a999619702",
+        "length": 209,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      },
+      "false": {
+        "sha": "d9cb33a999619702",
+        "length": 209,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      }
+    }
+  },
+  "avif_mdat_markers_tail_4": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": []
+    },
+    "clean": {
+      "true": {
+        "sha": "ea5c8d282b6042ba",
+        "length": 212,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      },
+      "false": {
+        "sha": "ea5c8d282b6042ba",
+        "length": 212,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      }
+    }
+  },
+  "avif_mdat_markers_tail_7": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": []
+    },
+    "clean": {
+      "true": {
+        "sha": "e99d948f8c0b4937",
+        "length": 215,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      },
+      "false": {
+        "sha": "e99d948f8c0b4937",
+        "length": 215,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      }
+    }
+  },
+  "avif_mdat_markers_tail_8": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": true,
+      "hasAiMetadata": true,
+      "findings": [
+        "byte-scan C2PA markers: c2pa, C2PA, jumb, JUMB"
+      ]
+    },
+    "clean": {
+      "true": {
+        "sha": "1f84014f29e1998b",
+        "length": 216,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)"
+        ]
+      },
+      "false": {
+        "sha": "1f84014f29e1998b",
+        "length": 216,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)"
+        ]
+      }
+    }
+  },
+  "avif_mdat_prov_uuid_only_tail_4": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": []
+    },
+    "clean": {
+      "true": {
+        "sha": "3fbfb3ddf1e71f42",
+        "length": 88,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      },
+      "false": {
+        "sha": "3fbfb3ddf1e71f42",
+        "length": 88,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      }
+    }
+  },
+  "avif_mdat_prov_uuid_only_tail_7": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": false,
+      "hasAiMetadata": false,
+      "findings": []
+    },
+    "clean": {
+      "true": {
+        "sha": "32b1a5a4dc75f696",
+        "length": 91,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      },
+      "false": {
+        "sha": "32b1a5a4dc75f696",
+        "length": 91,
+        "actions": [
+          "no AVIF metadata boxes removed (already clean or none matched)"
+        ]
+      }
+    }
+  },
+  "avif_mdat_prov_uuid_only_tail_8": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": true,
+      "hasAiMetadata": true,
+      "findings": [
+        "byte-scan C2PA BMFF content-provenance user type"
+      ]
+    },
+    "clean": {
+      "true": {
+        "sha": "e15a1e5a924c2b8d",
+        "length": 92,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)"
+        ]
+      },
+      "false": {
+        "sha": "e15a1e5a924c2b8d",
+        "length": 92,
+        "actions": [
+          "kept 8 bytes of truncated tail (file truncated)"
+        ]
+      }
+    }
+  },
+  "avif_c2pa_prov_truncated": {
+    "format": "avif",
+    "inspect": {
+      "hasC2pa": true,
+      "hasAiMetadata": true,
+      "findings": [
+        "byte-scan C2PA BMFF content-provenance user type"
+      ]
+    },
+    "clean": {
+      "true": {
+        "sha": "a282cae3b4e71dc1",
+        "length": 160,
+        "actions": [
+          "kept 112 bytes of truncated tail (file truncated)"
+        ]
+      },
+      "false": {
+        "sha": "a282cae3b4e71dc1",
+        "length": 160,
+        "actions": [
+          "kept 112 bytes of truncated tail (file truncated)"
         ]
       }
     }
