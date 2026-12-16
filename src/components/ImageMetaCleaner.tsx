@@ -3,7 +3,7 @@ import { ShieldCheck, Upload, Download, CheckCircle2, AlertTriangle, X } from 'l
 import type { AppLanguage } from '../types';
 import { t } from '../utils/i18n';
 import { clean, inspect, SUPPORTED_IMAGE_EXTENSIONS } from '../utils/imageMeta';
-import { AV_EXTS, cleanAvFile, inspectAvFile, SUPPORTED_AV_EXTENSIONS } from '../utils/avMeta';
+import { cleanAvFile, inspectAvFile, SUPPORTED_AV_EXTENSIONS } from '../utils/avMeta';
 
 interface CleanedImage {
   id: string;
@@ -24,7 +24,10 @@ interface CleanedImage {
 /* Routing is by extension, not by magic bytes: an MP4 and an AVIF both open
  * with an `ftyp` box, so a sniffer cannot tell the image path from the video
  * one. This is how unmark-web's own app splits them. */
-const AV_EXT_SET = new Set(AV_EXTS);
+/* Built from SUPPORTED_AV_EXTENSIONS, not AV_EXTS: the engine also sniffs
+ * ogg/opus/aac (upstream only handles them with a server-side ffmpeg, and this
+ * app has none), so those must stay unrouted and unaccepted as before. */
+const AV_EXT_SET = new Set(SUPPORTED_AV_EXTENSIONS.map((e) => e.slice(1)));
 const extOf = (name: string): string => (name.split('.').pop() ?? '').toLowerCase();
 const ACCEPT = [...SUPPORTED_IMAGE_EXTENSIONS, ...SUPPORTED_AV_EXTENSIONS].join(',');
 
@@ -64,7 +67,8 @@ export const ImageMetaCleaner: React.FC<ImageMetaCleanerProps> = ({ lang, onShow
              * and returns a Blob of slices of the original, so a long recording
              * is cleaned without ever being held in this tab. */
             const report = await inspectAvFile(file);
-            if (report.format === 'unknown') {
+            // ogg/aac content under a supported extension is sniffed but never cleaned here.
+            if (report.format === 'unknown' || report.format === 'ogg' || report.format === 'aac') {
               processed.push(unsupported);
               continue;
             }

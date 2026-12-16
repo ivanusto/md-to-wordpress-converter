@@ -6,11 +6,12 @@
       "id": "unmark-web/js/layer_a.js",
       "url": "https://raw.githubusercontent.com/ivanusto/unmark-web/main/js/layer_a.js",
       "history": "https://github.com/ivanusto/unmark-web/commits/main/js/layer_a.js",
-      "sha256": "e882e14a15d5903589abf70e0f58426738fde0460ccd566c3c511efb31848837",
+      "sha256": "fd5aaea30befc62cb5ee519837db68e606247d1b8a374b2c3ebdd3929b25ee7e",
       "mirrors": [
         "src/utils/aiWatermarkCleaner.ts",
         "tests/golden/layerA.json"
-      ]
+      ],
+      "comment": "Re-anchored on 2026-12-16 to unmark-web bfc96d2 without a re-port: that commit only made clean() and inspect() faster (unchanged runs are copied in one slice, and ASCII skips decide()), and tests/golden/layerA.json regenerated from it is byte-identical to the one from the previous anchor, which is the evidence that behaviour did not move."
     },
     {
       "id": "unmark-web/js/image_meta.js",
@@ -27,12 +28,12 @@
       "id": "unmark-web/js/av_meta.js",
       "url": "https://raw.githubusercontent.com/ivanusto/unmark-web/main/js/av_meta.js",
       "history": "https://github.com/ivanusto/unmark-web/commits/main/js/av_meta.js",
-      "sha256": "2a8e80e702e8a3288b8590c0e746dd9991a8d92cab81d07987a49b8b2c41828f",
+      "sha256": "06a2144ac5c3087a70a027c14517b6cb570f1ed6c8453294e2d3432a89739fdf",
       "mirrors": [
         "src/utils/avMeta.ts",
         "tests/golden/avMeta.json"
       ],
-      "comment": "Full mirror, both drivers: the buffer driver the golden file pins byte for byte, and the slice driver that walks box and chunk headers through File.slice() so a video is cleaned without being held. Unlike the image port there is no deliberate format gap here; every container unmark-web handles (MP4/MOV/M4A/M4V, WAV, MP3, FLAC) is handled here. Since unmark-web's #264 sync it also carries containsC2paProvBoxInFile, the chunked counterpart of the whole-file user-type scan that the slice driver needs because it disables the per-box one. watermarks-remover#201 is mirrored in full: an ID3v2 tag whose declared size overruns the file is reported as truncated instead of silently parsing to nothing, and a clean drops it up to the first valid MPEG frame header, or preserves the file when there is no such header to find. Both drivers carry it, and the slice driver scans for the frame header in chunks rather than reading the file."
+      "comment": "Full mirror, both drivers: the buffer driver the golden file pins byte for byte, and the slice driver that walks box and chunk headers through File.slice() so a video is cleaned without being held. Unlike the image port there is no deliberate format gap here; every container unmark-web inspects (MP4/MOV/M4A/M4V, WAV, MP3, FLAC) is handled here. OGG/Opus (OggS) and raw AAC (ADTS) are mirrored in the engine (AV_EXTS, detectAvFormat, pass-through clean in both drivers) but are not accepted by the panel, because upstream only handles them with a server-side ffmpeg and there is no server here. Since unmark-web's #264 sync it also carries containsC2paProvBoxInFile, the chunked counterpart of the whole-file user-type scan that the slice driver needs because it disables the per-box one. watermarks-remover#201 is mirrored in full: an ID3v2 tag whose declared size overruns the file is reported as truncated instead of silently parsing to nothing, and a clean drops it up to the first valid MPEG frame header, or preserves the file when there is no such header to find. Both drivers carry it, and the slice driver scans for the frame header in chunks rather than reading the file."
     },
     {
       "id": "watermarks-remover/service/scripts/text_unicode.py",
@@ -58,12 +59,12 @@
       "id": "watermarks-remover/service/scripts/av_meta.py",
       "url": "https://raw.githubusercontent.com/guillaumemeyer/watermarks-remover/main/service/scripts/av_meta.py",
       "history": "https://github.com/guillaumemeyer/watermarks-remover/commits/main/service/scripts/av_meta.py",
-      "sha256": "f012ed17276c1749884e051f70d0fea6d94b33f9db0d2c3cdae23a8f739a31a5",
+      "sha256": "a6aa13f5439067c6671aa4d8717f1a287034a76e8dcf9c750077d8250ec3fa3b",
       "mirrors": [
         "src/utils/avMeta.ts",
         "tests/golden/avMeta.json"
       ],
-      "comment": "Root source. Changes here land in unmark-web first; this entry catches the window before that happens. watermarks-remover#201 is mirrored in full: an ID3v2 tag whose declared size overruns the file is reported as truncated instead of silently parsing to nothing, and a clean drops it up to the first valid MPEG frame header, or preserves the file when there is no such header to find. Both drivers carry it, and the slice driver scans for the frame header in chunks rather than reading the file. Partial in one way: inspect_av and clean_av take filesystem paths and use safe_write_bytes, and clean_av re-inspects what it wrote, none of which has a counterpart in a browser. The reporting that re-inspection feeds, including inspection_incomplete, is mirrored. Partial in one more way since upstream #254: clean_av's returned dict gained a `changed` field for clean_file.py's new --only-changed flag. cleanAv here returns the bytes rather than writing a file, so the caller already holds both sides to compare. Partial in one more way since the #201 sync: inspect_av gained a `data` parameter so an HTTP caller can skip a read-back, which a caller that already holds the bytes has no use for."
+      "comment": "Root source. Changes here land in unmark-web first; this entry catches the window before that happens. watermarks-remover#201 is mirrored in full: an ID3v2 tag whose declared size overruns the file is reported as truncated instead of silently parsing to nothing, and a clean drops it up to the first valid MPEG frame header, or preserves the file when there is no such header to find. Both drivers carry it, and the slice driver scans for the frame header in chunks rather than reading the file. Partial in one way: inspect_av and clean_av take filesystem paths and use safe_write_bytes, and clean_av re-inspects what it wrote, none of which has a counterpart in a browser. The reporting that re-inspection feeds, including inspection_incomplete, is mirrored. Partial in one more way since upstream #254: clean_av's returned dict gained a `changed` field for clean_file.py's new --only-changed flag. cleanAv here returns the bytes rather than writing a file, so the caller already holds both sides to compare. Upstream 1d87938 routes .ogg/.opus/.aac to an ffmpeg audio chain and av_meta only sniffs them (ADTS before the MPEG sync, OggS after it) and returns the original bytes; that sniffing is mirrored in avMeta.ts, but OGG/Opus/AAC are not accepted by the panel because there is no server here. Partial in one more way since the #201 sync: inspect_av gained a `data` parameter so an HTTP caller can skip a read-back, which a caller that already holds the bytes has no use for."
     }
   ]
 }

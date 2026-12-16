@@ -481,6 +481,8 @@ const id3v2Frame = (frameId: string, payload: Blob, major = 4): Uint8Array => {
 };
 
 const MPEG_FRAME = cat(new Uint8Array([0xff, 0xfb, 0x90, 0x00]), zeros(100));
+const ADTS_FRAME = (b1: number): Uint8Array => cat(new Uint8Array([0xff, b1, 0x50, 0x80]), zeros(100));
+const OGG_PAGE = cat(bytes('OggS'), zeros(1), new Uint8Array([0x02]), zeros(20), bytes('OpusHead'), zeros(16));
 const FLAC_STREAM = cat(bytes('fLaC'), new Uint8Array([0x80, 0x00, 0x00, 0x22]), zeros(34));
 
 const geob = (
@@ -645,6 +647,15 @@ export const AV_SAMPLES: Record<string, Uint8Array> = {
     FLAC_STREAM
   ),
   flac_geob_only_ext: cat(id3v2([['GEOB', geob('application/c2pa')]], { ext: true }), FLAC_STREAM),
+  // ---- OGG/Opus and AAC (ADTS): sniffed only, bytes returned untouched
+  ogg_page: OGG_PAGE,
+  ogg_page_ai_text: cat(OGG_PAGE, AI_TEXT),
+  aac_adts_f1: cat(ADTS_FRAME(0xf1), ADTS_FRAME(0xf1)),
+  aac_adts_f9: cat(ADTS_FRAME(0xf9), ADTS_FRAME(0xf9)),
+  // ADTS is checked before the generic MPEG sync, but 0xfb is still MP3.
+  mp3_sync_fb_no_tag: cat(MPEG_FRAME, MPEG_FRAME),
+  // An ID3v2 tag first means MP3 whatever frame follows.
+  mp3_id3_then_adts: cat(id3v2([['TSSE', AI_TEXT]]), ADTS_FRAME(0xf1)),
   // ---- not audio or video at all
   not_av: cat(PNG_SIG, zeros(64)),
 };
