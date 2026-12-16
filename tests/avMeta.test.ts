@@ -9,6 +9,7 @@ import {
   detectAvFormatFile,
   inspectAv,
   inspectAvFile,
+  SUPPORTED_AV_EXTENSIONS,
 } from '../src/utils/avMeta';
 import { AV_SAMPLES, C2PA_BMFF_UUID } from './samples';
 import golden from './golden/avMeta.json';
@@ -79,7 +80,9 @@ describe('avMeta', () => {
         const once = cleanAv(data, {}).data;
         const twice = cleanAv(once, {}).data;
         expect(Array.from(twice)).toEqual(Array.from(once));
-        expect(detectAvFormat(once)).toBe(want.format);
+        // Dropping the ID3v2 tag in front of a bare ADTS stream leaves exactly that
+        // stream, which sniffs as AAC (the reference does the same).
+        expect(detectAvFormat(once)).toBe(name === 'mp3_id3_then_adts' ? 'aac' : want.format);
       });
 
       // The slice driver walks headers through File.slice() instead of holding
@@ -156,7 +159,49 @@ describe('avMeta', () => {
   });
 
   it('names every extension it claims to support', () => {
-    expect(AV_EXTS).toEqual(['mp4', 'mov', 'm4a', 'm4v', 'wav', 'mp3', 'flac']);
+    expect(AV_EXTS).toEqual(['mp4', 'mov', 'm4a', 'm4v', 'wav', 'mp3', 'flac', 'ogg', 'opus', 'aac']);
+  });
+
+  it('mirrors OGG/Opus/AAC in the engine but does not accept them in the panel', () => {
+    expect(SUPPORTED_AV_EXTENSIONS).toEqual(['.mp4', '.mov', '.m4a', '.m4v', '.wav', '.mp3', '.flac']);
+  });
+
+  it('sniffs ADTS and OggS, leaving 0xfb sync and tagged files as MP3', async () => {
+    const want: Record<string, string> = {
+      ogg_page: 'ogg',
+      ogg_page_ai_text: 'ogg',
+      aac_adts_f1: 'aac',
+      aac_adts_f9: 'aac',
+      mp3_sync_fb_no_tag: 'mp3',
+      mp3_id3_then_adts: 'mp3',
+    };
+    for (const [name, fmt] of Object.entries(want)) {
+      const data = AV_SAMPLES[name];
+      expect(detectAvFormat(data)).toBe(fmt);
+      expect(await detectAvFormatFile(asFile(data))).toBe(fmt);
+    }
+    for (const b1 of [0xf0, 0xf8]) {
+      expect(detectAvFormat(new Uint8Array([0xff, b1, 0, 0]))).toBe('aac');
+    }
+  });
+
+  it('passes OGG and AAC through unchanged with no actions, in both drivers', async () => {
+    for (const name of ['ogg_page', 'ogg_page_ai_text', 'aac_adts_f1', 'aac_adts_f9']) {
+      const data = AV_SAMPLES[name];
+      const insp = inspectAv(data);
+      expect(insp.findings).toEqual(['unsupported format (MP4/MOV/M4A/WAV/MP3/FLAC)']);
+      expect(insp.notes).toEqual([]);
+      expect(insp.hasAiMetadata).toBe(false);
+      expect(await inspectAvFile(asFile(data))).toEqual(insp);
+      const buf = cleanAv(data);
+      expect(Array.from(buf.data)).toEqual(Array.from(data));
+      expect(buf.actions).toEqual([]);
+      expect(buf.inspectionIncomplete).toBe(false);
+      const sl = await cleanAvFile(asFile(data));
+      expect(Array.from(await bytesOfBlob(sl.blob))).toEqual(Array.from(data));
+      expect(sl.actions).toEqual([]);
+      expect(sl.inspectionIncomplete).toBe(false);
+    }
   });
 
   it('rejects data that is not audio or video it understands', async () => {

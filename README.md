@@ -86,6 +86,10 @@ npm run build
 
 This project ships continuously from `master` rather than on tagged releases, so entries are grouped by date. / 本專案沒有版本標籤，直接從 `master` 持續部署，因此以日期分組。
 
+### 2026-12-16
+
+- **OGG, Opus and AAC are recognised by the engine but still not accepted by the panel (引擎認得 OGG、Opus、AAC，但面板仍不接受)**: mirrors guillaumemeyer/watermarks-remover 1d87938 through unmark-web. `avMeta.ts` now sniffs ADTS AAC (before the generic MPEG sync check) and `OggS`, lists `ogg`, `opus` and `aac` in `AV_EXTS`, and returns such files unchanged with no actions from both drivers. Upstream only inspects and strips them with a server-side ffmpeg, which this converter does not have, so the panel's accepted extensions and routing are unchanged and those files are still reported as unsupported. MP3 files (including `FF FB` sync and anything starting with ID3) are detected as before. Goldens were regenerated from unmark-web; existing entries are byte-identical. / 對應上游 1d87938：`avMeta.ts` 新增 ADTS AAC 與 `OggS` 偵測，兩種驅動對這些檔案都原樣回傳、不做任何動作。上游需靠伺服器端 ffmpeg 才能處理，本工具沒有伺服器，所以面板接受的副檔名與路由不變，這些檔案仍顯示為不支援。MP3 判斷不受影響。
+
 ### 2026-10-11
 
 - **A few bytes of padding after the last box no longer bring the byte scan back (最後一個 box 後的少量填充不再讓整檔掃描回來)**: mirrors guillaumemeyer/watermarks-remover#382 through unmark-web v0.9.1. The 2026-09-30 change scanned a container's raw bytes only when its box walk stopped early, but tested that as "stopped before the end of the file". The walk needs 8 bytes to read a box header, so a complete MP4, AVIF or HEIC with 1 to 7 bytes of trailing padding passed the test and chance `c2pa` bytes in its media were reported as a manifest. At least 8 bytes must now be left over, the same threshold the strip side uses. Both drivers in `imageMeta.ts` and `avMeta.ts` follow it; a real truncation is still caught.
